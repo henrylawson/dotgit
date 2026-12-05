@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact
+fi
+
+GIT_COMMON_DIR="$(git rev-parse --git-common-dir 2>/dev/null || true)"
+if [ -n "${GIT_COMMON_DIR}" ] && [ -x "${GIT_COMMON_DIR}/hooks/pre-commit" ]; then
+  "${GIT_COMMON_DIR}/hooks/pre-commit" "$@"
+fi
